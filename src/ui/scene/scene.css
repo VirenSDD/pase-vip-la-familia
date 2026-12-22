@@ -1,0 +1,168 @@
+.scene {
+  position: relative;
+  flex: 1 1 0;
+  min-height: 0;
+  overflow: hidden;
+  background: linear-gradient(var(--night), #4a2830);
+}
+
+.scene__skyline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 1400px;
+  height: 400px;
+  transform: translateX(var(--road, 0));
+  transition: transform 1s var(--ease-drive);
+}
+
+.scene__skyline svg {
+  display: block;
+}
+
+.scene__header {
+  position: absolute;
+  inset: calc(14px + env(safe-area-inset-top)) 16px auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.scene__title {
+  margin: 0;
+  font: italic 800 clamp(27px, 5dvh, 42px) / 0.95 var(--display);
+  letter-spacing: -0.01em;
+}
+
+.scene__title span {
+  display: block;
+}
+
+.plate {
+  flex: none;
+  display: flex;
+  margin: 4px 3px 0 0;
+  overflow: hidden;
+  border: 2px solid #15171c;
+  outline: 3px solid #f4f4f0;
+  border-radius: 5px;
+  background: #f4f4f0;
+  color: #15171c;
+}
+
+.plate__country {
+  display: flex;
+  align-items: flex-end;
+  padding: 4px 5px;
+  background: #1d4fa3;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.plate__name {
+  padding: 2px 9px;
+  font: 600 20px/1.3 var(--display);
+  letter-spacing: 0.05em;
+}
+
+.car {
+  position: absolute;
+  inset: auto 0 48px;
+  display: block;
+  width: 94%;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.car__glow {
+  stop-color: var(--car-glow);
+}
+
+.car__paint-light {
+  stop-color: var(--car-light);
+}
+
+.car__paint-base {
+  stop-color: var(--car-base);
+}
+
+.car__roofline {
+  fill: none;
+  stroke: var(--car-edge);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+
+.car__seams {
+  fill: none;
+  stroke: rgb(0 0 0 / 0.45);
+  stroke-width: 3;
+}
+
+.wheel__spokes {
+  stroke: var(--car-rim);
+  stroke-width: 9;
+  transform: rotate(var(--spin, 0deg));
+  transition: transform 1s var(--ease-drive);
+}
+
+.wheel__rim {
+  fill: none;
+  stroke: var(--car-rim);
+  stroke-width: 5;
+}
+
+.wheel__hub {
+  fill: var(--car-rim);
+}
+
+.garage {
+  position: absolute;
+  inset: auto 8px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 46px;
+}
+
+.garage__button {
+  width: 48px;
+  height: 46px;
+  color: #fff;
+}
+
+.garage__label {
+  margin: 0;
+  text-align: center;
+  line-height: 1.15;
+}
+
+.garage__label strong {
+  display: block;
+  font: italic 700 18px/1.15 var(--display);
+}
+
+.garage__label span {
+  font-size: 14px;
+  color: #ddd6cd;
+}
+
+@media (max-height: 600px) {
+  .scene__title {
+    font-size: 21px;
+  }
+
+  .scene__title span {
+    display: inline;
+  }
+
+  .plate__name {
+    font-size: 16px;
+  }
+
+  .car {
+    width: 72%;
+  }
+}
