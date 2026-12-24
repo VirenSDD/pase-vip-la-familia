@@ -34,7 +34,7 @@ El navegador solo permite descifrar en `https` o en `localhost`.
 - `src/domain`: marchas, vales, garaje y reglas de la palanca, sin depender del navegador.
 - `src/application`: la partida y los puertos `ProgressRepository` y `RedemptionChannel`.
 - `src/infrastructure`: guardado en `localStorage`, cifrado del pase y canje por WhatsApp. Para cambiarlos, otra implementación del puerto y una línea en `src/main.ts`.
-- `src/ui`: un componente y su hoja de estilos por pieza.
+- `src/ui`: un componente y su hoja de estilos por pieza. `scene/landscape` genera el paisaje sin fin y el paso del día.
 
 ## Comprobar
 

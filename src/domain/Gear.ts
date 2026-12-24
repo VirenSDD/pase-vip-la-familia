@@ -1,5 +1,5 @@
 const ORDINALS = ['punto muerto', 'primera', 'segunda', 'tercera', 'cuarta', 'quinta', 'sexta', 'nitro'];
-const SPEEDS = [0, 30, 65, 100, 135, 170, 205, 240];
+const SPEEDS = [15, 30, 65, 100, 135, 170, 205, 240];
 
 export class Gear {
   static readonly neutral = new Gear(0);

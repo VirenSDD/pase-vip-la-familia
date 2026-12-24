@@ -68,7 +68,6 @@ export class GameScreen {
     clearTimeout(this.voucherTimer);
     if (!this.session.engage(gear)) return;
     this.hint.clearWarning();
-    this.scene.accelerate(gear);
     navigator.vibrate?.(ENGAGE_VIBRATION);
     this.voucherTimer = setTimeout(() => this.session.showVoucher(gear), VOUCHER_DELAY);
   }

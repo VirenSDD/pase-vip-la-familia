@@ -1,19 +1,24 @@
 import './scene.css';
 import type { GameSnapshot } from '../../application/GameSession';
 import type { Car, CarDetail } from '../../domain/Car';
-import type { Gear } from '../../domain/Gear';
+import type { Drive } from '../../domain/Drive';
+import { Gear } from '../../domain/Gear';
 import { Component } from '../Component';
 import { icons } from '../icons';
-import skyline from './skyline.svg?raw';
+import { Journey } from './Journey';
+import { Landscape } from './landscape/Landscape';
 
-const ROAD_LENGTH = 860;
-const ROAD_PER_GEAR = 45;
-const SPIN_PER_GEAR = 220;
+const DEGREES_PER_PIXEL = 2.8;
+const MAX_SPIN_PER_FRAME = 13;
+const BLUR_START_SPEED = 40;
+const BLUR_FULL_SPEED = 140;
+const SEEDS = 2 ** 31;
 
 const wheel = (x: number) => `
   <g transform="translate(${x} 304)">
     <circle r="64" fill="#08080a"></circle>
     <circle r="47" fill="#2b2e35"></circle>
+    <circle class="wheel__blur" r="40"></circle>
     <g class="wheel__spokes"><path d="M0-44V44M-42-14L42 14M-26 36L26-36M26 36L-26-36M-42 14L42-14"></path></g>
     <circle class="wheel__rim" r="46"></circle>
     <circle class="wheel__hub" r="12"></circle>
@@ -21,7 +26,7 @@ const wheel = (x: number) => `
 
 const markup = `
 <section class="scene" aria-label="Coche">
-  <div class="scene__skyline" data-part="skyline">${skyline}</div>
+  <canvas class="scene__landscape" aria-hidden="true" data-part="landscape"></canvas>
   <header class="scene__header">
     <h1 class="scene__title">Pase VIP <span>La Familia</span></h1>
     <p class="plate"><span class="plate__country" aria-hidden="true">E</span><span class="plate__name" data-part="plate"></span></p>
@@ -34,7 +39,7 @@ const markup = `
       <clipPath id="car-body"><path data-part="body"></path></clipPath>
     </defs>
     <ellipse cx="600" cy="350" rx="570" ry="54" fill="url(#car-glow)"></ellipse>
-    <path fill="#0a0a0c" d="M130 262h950v68H130z"></path>
+    <path fill="#0a0a0c" d="M130 262h950v68H130zM224 304A76 76 0 0 1 376 304zM824 304A76 76 0 0 1 976 304z"></path>
     <path data-part="wing"></path>
     <path fill="url(#car-paint)" data-part="body"></path>
     <g clip-path="url(#car-body)">
@@ -63,22 +68,23 @@ export interface SceneActions {
 }
 
 export class Scene extends Component {
-  private travelled = 0;
+  private readonly landscape: Landscape;
+  private readonly journey: Journey;
+  private spin = 0;
 
   constructor(plateName: string, actions: SceneActions) {
     super(markup);
     this.part('plate').textContent = plateName;
     this.part('previous').addEventListener('click', actions.onPreviousCar);
     this.part('next').addEventListener('click', actions.onNextCar);
+    this.landscape = new Landscape(this.part<HTMLCanvasElement>('landscape'), Math.floor(Math.random() * SEEDS));
+    this.journey = new Journey(this.landscape, Gear.neutral, (drive, advanced) => this.turnWheels(drive, advanced));
+    new ResizeObserver(() => this.fitLandscape()).observe(this.element);
+    this.journey.start();
   }
 
-  accelerate(gear: Gear): void {
-    this.travelled += gear.position;
-    this.element.style.setProperty('--spin', `${this.travelled * SPIN_PER_GEAR}deg`);
-    this.element.style.setProperty('--road', `${-((this.travelled * ROAD_PER_GEAR) % ROAD_LENGTH)}px`);
-  }
-
-  render({ car }: GameSnapshot): void {
+  render({ car, gearbox }: GameSnapshot): void {
+    this.journey.shift(gearbox.current);
     this.part('car').setAttribute('aria-label', car.name);
     this.setText('carName', car.name);
     this.setText('carNod', car.nod);
@@ -92,6 +98,18 @@ export class Scene extends Component {
     this.drawDetail('wing', car.wing);
     this.drawDetail('decal', car.decal);
     this.drawDetail('trim', car.trim);
+  }
+
+  private fitLandscape(): void {
+    this.landscape.resize(this.element.clientWidth, this.element.clientHeight, devicePixelRatio);
+    this.journey.draw();
+  }
+
+  private turnWheels({ speed }: Drive, advanced: number): void {
+    this.spin = (this.spin + Math.min(MAX_SPIN_PER_FRAME, advanced * DEGREES_PER_PIXEL)) % 360;
+    const blur = Math.min(1, Math.max(0, (speed - BLUR_START_SPEED) / (BLUR_FULL_SPEED - BLUR_START_SPEED)));
+    this.element.style.setProperty('--spin', `${this.spin}deg`);
+    this.element.style.setProperty('--blur', blur.toFixed(2));
   }
 
   private setText(name: string, text: string): void {

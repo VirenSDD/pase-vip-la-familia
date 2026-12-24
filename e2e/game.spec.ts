@@ -100,6 +100,13 @@ test('redeems through WhatsApp and remembers it', async ({ page, context }) => {
   await expect(page.getByText('Canjeado')).toBeVisible();
 });
 
+test('keeps driving in neutral', async ({ page }) => {
+  const frame = () => page.locator('.scene__landscape').evaluate((canvas: HTMLCanvasElement) => canvas.toDataURL());
+  const before = await frame();
+  await page.waitForTimeout(500);
+  expect(await frame()).not.toBe(before);
+});
+
 test('keeps the chosen car', async ({ page }) => {
   await page.getByRole('button', { name: 'Coche siguiente' }).click();
   await page.reload();
