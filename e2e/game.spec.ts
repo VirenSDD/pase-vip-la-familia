@@ -63,11 +63,11 @@ test('asks for the passphrase and rejects a wrong one', async ({ page }) => {
 test('unlocks every voucher by dragging the lever with a finger', async ({ page }) => {
   const finger = await Finger.on(page);
   const titles = [
-    'Noche de peli y cotufas',
+    'Noche de Fast & Furious',
     'Regalices y chuches',
     'Paseo romántico',
     'Cita sin móvil',
-    'Misión chocolate blanco',
+    'Masaje de reina',
     'Esta noche mandas tú',
   ];
   let from: Position = 'N';
@@ -96,7 +96,7 @@ test('redeems through WhatsApp and remembers it', async ({ page, context }) => {
   await redeem.click();
   await expect(page.getByText('Canjeado')).toBeVisible();
   await page.reload();
-  await page.getByRole('button', { name: 'Ver vale: Noche de peli y cotufas' }).click();
+  await page.getByRole('button', { name: 'Ver vale: Noche de Fast & Furious' }).click();
   await expect(page.getByText('Canjeado')).toBeVisible();
 });
 

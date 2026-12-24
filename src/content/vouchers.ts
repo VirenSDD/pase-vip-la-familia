@@ -3,8 +3,8 @@ import type { VoucherContent } from '../domain/Voucher';
 export const vouchers: readonly VoucherContent[] = [
   {
     id: 'noche-de-peli',
-    title: 'Noche de peli y cotufas',
-    description: 'Tú eliges la película. Yo pongo las cotufas, la manta y cero quejas.',
+    title: 'Noche de Fast & Furious',
+    description: 'Tú eliges cuál de la saga vemos. Yo pongo las cotufas, la manta y cero quejas.',
     phrase: 'Da igual quién cruce primero la meta si en el sofá estamos los dos.',
     inspiration: 'Inspirado en Fast & Furious',
   },
@@ -30,10 +30,10 @@ export const vouchers: readonly VoucherContent[] = [
     inspiration: 'Inspirado en La timonel',
   },
   {
-    id: 'mision-chocolate-blanco',
-    title: 'Misión chocolate blanco',
-    description: 'Consigo tu chocolate blanco esté donde esté y te lo llevo a casa.',
-    phrase: 'Blanco como la nieve de Arendelle, pero este se derrite por ti.',
+    id: 'masaje-de-reina',
+    title: 'Masaje de reina',
+    description: 'Espalda o pies, tú eliges. Yo pongo las manos y la música.',
+    phrase: 'Suéltalo todo, que de los nudos me encargo yo.',
     inspiration: 'Inspirado en Frozen',
   },
   {
@@ -46,7 +46,7 @@ export const vouchers: readonly VoucherContent[] = [
   {
     id: 'vale-comodin',
     title: 'Vale comodín',
-    description: 'Un deseo, el que quieras y cuando quieras. Sin letra pequeña.',
+    description: 'Un deseo, el que quieras y cuando quieras. Prometo no quejarme.',
     phrase: 'Has llegado hasta el final. Ahora pisa a fondo.',
     inspiration: 'Tu copiloto',
   },
